@@ -8,7 +8,7 @@ Welcome to **Ganpat Singh's** DevOps syllabus and practical archive for **INT333
 
 | Module | Topic | Labs Covered |
 |---|---|---|
-| 🟣 **Puppet** | Configuration Management | Practicals 1–4 & Assessment (Set A) |
+| 🟣 **Puppet** | Configuration Management | Practicals 1–4 |
 | 🔍 **Nagios** | Infrastructure & Service Monitoring | Parts 1–2 |
 | 🏗️ **Terraform** | Infrastructure as Code (IaC) | Parts 1–2 |
 | ⚙️ **Ansible** | Agentless Automation & Playbooks | Parts 1–2 |
@@ -93,22 +93,7 @@ Converts the standalone `myapp` class from Practical 3 into a proper, reusable *
 
 ---
 
-### 5️⃣ Deploying a Web Server with Puppet (Assessment — Set A)
-📄 [Puppet Assessment — Set A](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/prakhar12323770SetA.pdf)
-
-Assessment task that uses Puppet to install, configure, and manage a live **Apache2 web server**, serving a custom personalized page:
-- **`package['apache2']`** — ensures Apache2 is installed
-- **`service['apache2']`** — ensures the service is running and enabled on boot
-- **`file['/var/www/site_770']`** — creates a dedicated site directory, dependent on the Apache2 package
-- **`file['/var/www/site_770/index.html']`** — creates a custom `index.html` with defined `mode`, `owner`, and `group` (`www-data`), containing personalized content (name and registration number)
-- Manifest applied from the Master and verified on the Agent via `puppet agent --test`, confirming Apache2 starts successfully and the page is served correctly
-- Content later **updated** (name, reg. no. and faculty name added) directly in `site.pp` and re-applied, demonstrating Puppet's idempotent re-convergence — the running agent picks up and applies only the changed resource (`index.html` content) without disrupting the rest of the catalog
-
-**Tools:** Puppet, AWS
-
----
-
-### 6️⃣ Nagios Core Deployment, Service Monitoring, Custom Plugins & Email Alerting
+### 5️⃣ Nagios Core Deployment, Service Monitoring, Custom Plugins & Email Alerting
 📄 [Nagios Part 1](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/Nagios-Part-1.pdf)
 
 Sets up end-to-end infrastructure monitoring with **Nagios Core 4.5.10** on Ubuntu/AWS EC2:
@@ -120,7 +105,7 @@ Sets up end-to-end infrastructure monitoring with **Nagios Core 4.5.10** on Ubun
 
 ---
 
-### 7️⃣ Advanced Custom Nagios Plugins (Python & Bash) with Thresholds & `$ARG$` Integration
+### 6️⃣ Advanced Custom Nagios Plugins (Python & Bash) with Thresholds & `$ARG$` Integration
 📄 [Nagios Part 2](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/Nagios-Part-2.pdf)
 
 Builds production-style custom Nagios monitoring plugins with configurable thresholds and Amazon SES email notifications:
@@ -133,7 +118,7 @@ Builds production-style custom Nagios monitoring plugins with configurable thres
 
 ---
 
-### 8️⃣ Terraform Fundamentals, AWS EC2 Provisioning & Parameterized Infrastructure
+### 7️⃣ Terraform Fundamentals, AWS EC2 Provisioning & Parameterized Infrastructure
 📄 [Terraform Part 1](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/terraform-part-1.pdf)
 
 Covers Terraform state lifecycle management and declarative AWS EC2 provisioning:
@@ -145,7 +130,7 @@ Covers Terraform state lifecycle management and declarative AWS EC2 provisioning
 
 ---
 
-### 9️⃣ Production-Grade Multi-AZ AWS VPC Networking with Terraform
+### 8️⃣ Production-Grade Multi-AZ AWS VPC Networking with Terraform
 📄 [Terraform Part 2](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/terraform-part-2.pdf)
 
 Provisions a custom multi-AZ AWS VPC network architecture from scratch using Terraform (`terraform-vpc-production`):
@@ -157,7 +142,7 @@ Provisions a custom multi-AZ AWS VPC network architecture from scratch using Ter
 
 ---
 
-### 🔟 Ansible Control Node Setup, SSH Key Auth, Inventory & Ad-Hoc Commands
+### 9️⃣ Ansible Control Node Setup, SSH Key Auth, Inventory & Ad-Hoc Commands
 📄 [Ansible Part 1](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/ansible-part-1.pdf)
 
 Establishes an Ansible control node and manages a remote Ubuntu EC2 instance:
@@ -169,7 +154,7 @@ Establishes an Ansible control node and manages a remote Ubuntu EC2 instance:
 
 ---
 
-### 1️⃣1️⃣ Ansible Playbooks: Idempotency, Nginx Handlers, File/User Management & Error Handling
+### 🔟 Ansible Playbooks: Idempotency, Nginx Handlers, File/User Management & Error Handling
 📄 [Ansible Part 2](https://github.com/Ganpatsingh05/Devops-syllabus/blob/main/ansible-part-2.pdf)
 
 Implements production Ansible playbook patterns against `managed-node1`:
